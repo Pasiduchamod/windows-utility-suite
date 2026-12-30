@@ -9,9 +9,9 @@ import {
   ListChecks,
   Music,
   Settings,
-  ShieldCheck,
 } from "lucide-react";
 import { NavSectionId } from "../../types/tool";
+import appLogo from "../../assets/logo.png";
 
 interface SidebarProps {
   activeSection: NavSectionId;
@@ -83,9 +83,11 @@ export function Sidebar({
     <aside className="w-[200px] shrink-0 h-full bg-white dark:bg-[#191d23] border-r border-[#e2e5ea] dark:border-[#2a303a] flex flex-col select-none">
       {/* Brand */}
       <div className="h-[52px] px-4 flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-md bg-accent-600 text-white flex items-center justify-center shrink-0">
-          <ShieldCheck className="w-4 h-4" />
-        </div>
+        <img
+          src={appLogo}
+          alt="Utility Suite logo"
+          className="w-7 h-7 rounded-md object-contain bg-white border border-[#e2e5ea] dark:border-[#323946] shrink-0"
+        />
         <span className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 truncate">
           Utility Suite
         </span>
