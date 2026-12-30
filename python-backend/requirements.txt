@@ -1,0 +1,5 @@
+# Core dependencies are installed incrementally by phase.
+# Phase 2 (PDF): pymupdf, pypdf
+# Phase 3 (Image): Pillow, pillow-heif
+# Phase 5 (Document): python-docx, openpyxl, python-pptx
+# Phase 6 (Archive): py7zr
