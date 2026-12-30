@@ -9,10 +9,22 @@ use tauri::Manager;
 struct EngineProcess(Mutex<Option<Child>>);
 
 fn spawn_local_engine(app: &tauri::AppHandle) -> Option<Child> {
-    // 1. Production: prefer bundled standalone sidecar executable (no Python needed on user's PC)
+    // 1. Production: check all possible Tauri resource layouts for the bundled standalone engine
+    let mut candidates: Vec<PathBuf> = Vec::new();
     if let Ok(res_dir) = app.path().resource_dir() {
-        let bundled = res_dir.join("engine").join("utility-engine.exe");
-        if bundled.exists() {
+        candidates.push(res_dir.join("resources").join("engine").join("utility-engine.exe"));
+        candidates.push(res_dir.join("engine").join("utility-engine.exe"));
+        candidates.push(res_dir.join("utility-engine.exe"));
+    }
+    if let Ok(exe_path) = std::env::current_exe() {
+        if let Some(exe_dir) = exe_path.parent() {
+            candidates.push(exe_dir.join("resources").join("engine").join("utility-engine.exe"));
+            candidates.push(exe_dir.join("engine").join("utility-engine.exe"));
+        }
+    }
+
+    for bundled in candidates {
+        if bundled.is_file() {
             let mut cmd = Command::new(bundled);
             #[cfg(target_os = "windows")]
             {
